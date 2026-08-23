@@ -2,10 +2,13 @@
   "name": "crystal-report-sender",
   "version": "0.1.0",
   "private": true,
+  "main": "electron/main.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "desktop": "concurrently \"npm run start\" \"cross-env ELECTRON_START_URL=http://localhost:3000 electron .\"",
+    "desktop:dev": "concurrently \"npm run dev\" \"cross-env ELECTRON_START_URL=http://localhost:3000 electron .\"",
     "lint": "eslint"
   },
   "dependencies": {
